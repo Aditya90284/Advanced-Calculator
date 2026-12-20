@@ -1,0 +1,16 @@
+[package]
+name = "adv_calc"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts", "wayland", "x11"] }
+meval = "0.2"
+
+[profile.release]
+strip = true        # remove debug symbols → smaller binary
+lto = "thin"        # faster runtime, smaller size
+codegen-units = 1   # better optimization
+opt-level = 3       # explicit (this is the default)
+
+[workspace]

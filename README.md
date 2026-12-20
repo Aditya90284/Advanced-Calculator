@@ -2,8 +2,6 @@
 
 A Samsung-inspired scientific calculator for Linux desktop, written in Rust with `egui`/`eframe`.
 
-![Screenshot](screenshot.png)
-
 ## Features
 
 - **Basic arithmetic** — `+`, `−`, `×`, `÷`, `%`, sign toggle, decimals, chained operations
@@ -20,11 +18,42 @@ This project was built with the assistance of AI.
 - AI was used to generate and refine the GUI layout, event handling, `meval` integration, and Python/SymPy subprocess bridge.
 - All code was reviewed, compiled, tested, and packaged by the human author.
 
-## Download & Run (AppImage)
+## Dependencies
 
-1. Download `adv-calc-x86_64.AppImage` from the [Releases](../../releases) page.
-2. Make it executable and run:
+- **Basic & scientific functions**: pure Rust (`meval`) — no external runtime needed.
+- **Calculus buttons** (`d/dx`, `∫`, `∫[a,b]`, `lim`, `Σ`, `∏`): call `python3` with `sympy`.
+  - If `sympy` is missing, those buttons show an error dialog; the rest of the calculator still works.
+  - Install SymPy if needed:
 
-```bash
-chmod +x adv-calc-x86_64.AppImage
-./adv-calc-x86_64.AppImage
+~~~bash
+# Fedora
+sudo dnf install python3-sympy
+
+# Ubuntu / Debian
+sudo apt install python3-sympy
+
+# or via pip
+pip install sympy
+~~~
+
+## Build from Source
+
+Requires Rust (`cargo`) and standard Linux desktop/OpenGL libraries.
+
+~~~bash
+git clone https://github.com/Aditya90284/Advanced-Calculator.git
+cd Advanced-Calculator
+cargo build --release
+./target/release/adv_calc
+~~~
+
+## Tech Stack
+
+- Rust 2021
+- `eframe` / `egui` with `glow` OpenGL backend
+- `meval` for pure-Rust expression evaluation
+- `python3` + `sympy` bridge for symbolic calculus
+
+## License
+
+MIT
